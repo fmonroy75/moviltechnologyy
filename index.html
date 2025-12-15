@@ -1,0 +1,1138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MovilTechnology | Servicio Técnico y Accesorios para Celulares</title>
+    <meta name="author" content="Francisco Monroy - IngeniumBright">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Animate.css -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    
+    <!-- AOS (Animate On Scroll) -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Variables CSS BEM */
+        :root {
+            --color-primary: #2563eb;
+            --color-primary-dark: #1d4ed8;
+            --color-secondary: #f59e0b;
+            --color-secondary-dark: #d97706;
+            --color-accent: #10b981;
+            --color-dark: #1e293b;
+            --color-light: #f8fafc;
+            --color-gray: #64748b;
+            --shadow-lg: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+            --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+            --transition-base: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        /* Asegurarse de que el modo oscuro se aplique correctamente */
+        .dark-mode {
+            background-color: #0f172a !important;
+            color: #e2e8f0 !important;
+        }
+        
+        .dark-mode .service-card {
+            background-color: #1e293b !important;
+            color: #e2e8f0 !important;
+        }
+        
+        .dark-mode .card {
+            background-color: #1e293b !important;
+            color: #e2e8f0 !important;
+        }
+        
+        .dark-mode .bg-white {
+            background-color: #1e293b !important;
+        }
+        
+        .dark-mode .bg-gray-50 {
+            background-color: #0f172a !important;
+        }
+        
+        .dark-mode .text-dark {
+            color: #e2e8f0 !important;
+        }
+        
+        .dark-mode .text-gray-600 {
+            color: #cbd5e1 !important;
+        }
+        
+        .dark-mode .text-gray-700 {
+            color: #e2e8f0 !important;
+        }
+        
+        .dark-mode .border-gray-100 {
+            border-color: #334155 !important;
+        }
+        
+        .dark-mode .bg-gray-100 {
+            background-color: #334155 !important;
+        }
+        
+        .dark-mode .bg-gray-800 {
+            background-color: #1e293b !important;
+        }
+        
+        .dark-mode .bg-gray-900 {
+            background-color: #0f172a !important;
+        }
+        
+        /* Clases BEM personalizadas */
+        .hero {
+            background: linear-gradient(135deg, rgba(37, 99, 235, 0.9) 0%, rgba(30, 64, 175, 0.9) 100%), url('https://images.unsplash.com/photo-1563013544-824ae1b704d3?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .hero__title {
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+        
+        .service-card {
+            transition: var(--transition-base);
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-xl);
+        }
+        
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--color-primary), var(--color-secondary));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.5s ease;
+        }
+        
+        .service-card:hover::before {
+            transform: scaleX(1);
+        }
+        
+        .service-card__icon {
+            transition: var(--transition-base);
+        }
+        
+        .service-card:hover .service-card__icon {
+            transform: scale(1.1);
+        }
+        
+        .nav-link {
+            position: relative;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--color-secondary);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .nav-link--active::after {
+            width: 100%;
+        }
+        
+        .whatsapp-float {
+            animation: float 3s ease-in-out infinite;
+            box-shadow: 0 10px 25px rgba(37, 211, 102, 0.3);
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 5px rgba(37, 99, 235, 0.5); }
+            50% { box-shadow: 0 0 20px rgba(37, 99, 235, 0.8); }
+        }
+        
+        .animate-pulse-glow {
+            animation: pulse-glow 2s ease-in-out infinite;
+        }
+        
+        .badge {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        .contact-card {
+            transition: var(--transition-base);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .contact-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--color-primary), var(--color-accent));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.5s ease;
+        }
+        
+        .contact-card:hover::before {
+            transform: scaleX(1);
+        }
+        
+        .email-copy {
+            transition: var(--transition-base);
+            cursor: pointer;
+        }
+        
+        .email-copy:hover {
+            background-color: rgba(37, 99, 235, 0.05);
+        }
+        
+        .dark-mode .email-copy:hover {
+            background-color: rgba(37, 99, 235, 0.2) !important;
+        }
+        
+        .tooltip::after {
+            content: 'Copiar email';
+            position: absolute;
+            bottom: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: var(--color-dark);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            white-space: nowrap;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s, visibility 0.3s;
+        }
+        
+        .tooltip:hover::after {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        body {
+            font-family: 'Roboto', sans-serif;
+            color: var(--color-dark);
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+        }
+        
+        .brand-badge {
+            display: inline-flex;
+            align-items: center;
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 5px 12px;
+            margin: 0 5px 5px 0;
+        }
+        
+        .chip {
+            display: inline-block;
+            padding: 4px 12px;
+            background: rgba(37, 99, 235, 0.1);
+            color: var(--color-primary);
+            border-radius: 20px;
+            font-size: 0.85rem;
+            margin: 0 5px 5px 0;
+            font-weight: 500;
+        }
+        
+        .dark-mode .chip {
+            background: rgba(37, 99, 235, 0.2);
+        }
+        
+        .chip-secondary {
+            background: rgba(245, 158, 11, 0.1);
+            color: var(--color-secondary);
+        }
+        
+        .dark-mode .chip-secondary {
+            background: rgba(245, 158, 11, 0.2);
+        }
+        
+        .chip-accent {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--color-accent);
+        }
+        
+        .stats-counter {
+            font-variant-numeric: tabular-nums;
+        }
+        
+        .feature-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 2rem;
+        }
+        
+        .feature-icon--apple {
+            background: rgba(0, 0, 0, 0.1);
+            color: #000;
+        }
+        
+        .dark-mode .feature-icon--apple {
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+        }
+        
+        .feature-icon--android {
+            background: rgba(61, 220, 132, 0.1);
+            color: #3DDC84;
+        }
+        
+        .feature-icon--repair {
+            background: rgba(37, 99, 235, 0.1);
+            color: var(--color-primary);
+        }
+        
+        .feature-icon--accessories {
+            background: rgba(245, 158, 11, 0.1);
+            color: var(--color-secondary);
+        }
+        
+        .price-tag {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--color-secondary);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            z-index: 2;
+        }
+    </style>
+    
+    <!-- Configuración de Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#2563eb',
+                        'primary-dark': '#1d4ed8',
+                        secondary: '#f59e0b',
+                        'secondary-dark': '#d97706',
+                        accent: '#10b981',
+                        dark: '#1e293b',
+                        light: '#f8fafc',
+                        gray: '#64748b'
+                    },
+                    fontFamily: {
+                        'poppins': ['Poppins', 'sans-serif'],
+                        'roboto': ['Roboto', 'sans-serif']
+                    },
+                    animation: {
+                        'float': 'float 3s ease-in-out infinite',
+                        'pulse-glow': 'pulse-glow 2s ease-in-out infinite',
+                        'pulse': 'pulse 2s infinite'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-50 font-roboto transition-colors duration-300">
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/5491112345678?text=Hola%20MovilTechnology,%20necesito%20información%20sobre%20reparación%20de%20celulares%20o%20accesorios" 
+       target="_blank"
+       class="whatsapp-float fixed bottom-6 right-6 z-50 w-16 h-16 bg-[#25D366] rounded-full flex items-center justify-center shadow-xl hover:shadow-2xl transition-all duration-300 hover:scale-110">
+        <i class="fab fa-whatsapp text-white text-3xl"></i>
+        <span class="absolute -top-2 -right-2 w-6 h-6 bg-red-500 rounded-full flex items-center justify-center text-white text-xs font-bold animate-ping"></span>
+    </a>
+    
+    <!-- Navegación -->
+    <header class="sticky top-0 z-40 shadow-lg bg-white dark-mode-header transition-colors duration-300">
+        <nav class="container mx-auto px-4 py-4">
+            <div class="flex justify-between items-center">
+                <!-- Logo -->
+                <a href="#inicio" class="flex items-center space-x-2">
+                    <div class="w-10 h-10 bg-primary rounded-lg flex items-center justify-center animate-pulse-glow">
+                        <img src="assets/img/movil.png" alt="moviltechnologyy" style="width: 80px;height:auto">
+                    </div>
+                    <span class="text-2xl font-poppins font-bold text-dark dark-mode-text">Movil<span class="text-primary">Technology</span></span>
+                </a>
+                
+                <!-- Menú desktop -->
+                <div class="hidden md:flex space-x-8">
+                    <a href="#inicio" class="nav-link font-medium text-dark dark-mode-text hover:text-primary transition-colors duration-300 nav-link--active">Inicio</a>
+                    <a href="#servicios" class="nav-link font-medium text-dark dark-mode-text hover:text-primary transition-colors duration-300">Servicios</a>
+                    <a href="#accesorios" class="nav-link font-medium text-dark dark-mode-text hover:text-primary transition-colors duration-300">Accesorios</a>
+                    <a href="#contacto" class="nav-link font-medium text-dark dark-mode-text hover:text-primary transition-colors duration-300">Contacto</a>
+                </div>
+                
+                <!-- Botones de acción -->
+                <div class="flex items-center space-x-4">
+                    <!-- Dark mode toggle -->
+                    <button id="darkModeToggle" class="w-10 h-10 rounded-full bg-gray-100 dark-mode-bg flex items-center justify-center text-dark dark-mode-text hover:bg-gray-200 dark-mode-hover transition-colors duration-300">
+                        <i class="fas fa-moon" id="darkModeIcon"></i>
+                    </button>
+                    
+                    <!-- Botón menú móvil -->
+                    <button id="mobileMenuButton" class="md:hidden w-10 h-10 rounded-lg bg-gray-100 dark-mode-bg flex items-center justify-center text-dark dark-mode-text hover:bg-gray-200 dark-mode-hover transition-colors duration-300">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Menú móvil -->
+            <div id="mobileMenu" class="md:hidden mt-4 hidden animate__animated animate__fadeIn">
+                <div class="flex flex-col space-y-4 py-4">
+                    <a href="#inicio" class="nav-link font-medium text-dark dark-mode-text hover:text-primary transition-colors duration-300 py-2 border-b border-gray-100 dark-mode-border">Inicio</a>
+                    <a href="#servicios" class="nav-link font-medium text-dark dark-mode-text hover:text-primary transition-colors duration-300 py-2 border-b border-gray-100 dark-mode-border">Servicios</a>
+                    <a href="#accesorios" class="nav-link font-medium text-dark dark-mode-text hover:text-primary transition-colors duration-300 py-2 border-b border-gray-100 dark-mode-border">Accesorios</a>
+                    <a href="#contacto" class="nav-link font-medium text-dark dark-mode-text hover:text-primary transition-colors duration-300 py-2">Contacto</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Sección Hero / Inicio -->
+    <section id="inicio" class="hero min-h-screen flex items-center relative overflow-hidden">
+        <div class="container mx-auto px-4">
+            <div class="max-w-3xl animate__animated animate__fadeInUp">
+                <div class="inline-flex items-center px-4 py-2 rounded-full bg-white/20 backdrop-blur-sm text-white mb-6 animate__animated animate__fadeIn">
+                    <span class="w-2 h-2 bg-secondary rounded-full mr-2 animate-pulse"></span>
+                    <span class="text-sm font-medium">Servicio técnico especializado en celulares</span>
+                </div>
+                
+                <h1 class="hero__title text-4xl md:text-6xl lg:text-7xl font-poppins font-bold text-white mb-6 leading-tight">
+                    Reparación y <span class="text-secondary">accesorios</span> para tu celular
+                </h1>
+                
+                <p class="text-xl text-white/90 mb-8">
+                    Servicio técnico profesional, repuestos originales y los mejores accesorios para iPhone y Android. Recupera tu dispositivo con garantía y calidad.
+                </p>
+                
+                <div class="flex flex-col sm:flex-row gap-4 mb-12">
+                    <a href="https://wa.me/5491112345678?text=Hola%20MovilTechnology,%20necesito%20reparar%20mi%20celular" 
+                       target="_blank"
+                       class="btn px-8 py-4 bg-secondary hover:bg-secondary-dark text-white font-semibold rounded-lg shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 text-center">
+                        <i class="fas fa-tools mr-2"></i> Solicitar Reparación
+                    </a>
+                    <a href="#accesorios" 
+                       class="btn px-8 py-4 bg-white/20 backdrop-blur-sm hover:bg-white/30 text-white font-semibold rounded-lg border border-white/30 hover:border-white/50 transition-all duration-300 transform hover:-translate-y-1 text-center">
+                        <i class="fas fa-shopping-cart mr-2"></i> Ver Accesorios
+                    </a>
+                </div>
+                
+                <!-- Marcas que reparamos -->
+                <div class="mt-8">
+                    <h3 class="text-white text-lg font-semibold mb-4">Especialistas en:</h3>
+                    <div class="flex flex-wrap gap-3">
+                        <div class="brand-badge">
+                            <i class="fab fa-apple mr-2"></i>
+                            <span>iPhone</span>
+                        </div>
+                        <div class="brand-badge">
+                            <i class="fab fa-android mr-2"></i>
+                            <span>Android</span>
+                        </div>
+                        <div class="brand-badge">
+                            <i class="fas fa-microchip mr-2"></i>
+                            <span>Reparación de placas</span>
+                        </div>
+                        <div class="brand-badge">
+                            <i class="fas fa-battery-full mr-2"></i>
+                            <span>Baterías 100%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Flecha para scroll -->
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2">
+            <a href="#servicios" class="animate-bounce w-12 h-12 rounded-full bg-white/20 backdrop-blur-sm flex items-center justify-center text-white">
+                <i class="fas fa-chevron-down"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- Sección Servicios -->
+    <section id="servicios" class="py-20 bg-white dark-mode-bg transition-colors duration-300">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-4xl md:text-5xl font-poppins font-bold text-dark dark-mode-text mb-4">
+                    Nuestros <span class="text-primary">Servicios</span>
+                </h2>
+                <p class="text-xl text-gray dark-mode-text opacity-80 max-w-3xl mx-auto">
+                    Reparación profesional de celulares con repuestos originales y garantía
+                </p>
+            </div>
+            
+            <!-- Servicios principales -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-16">
+                <!-- Servicio 1 -->
+                <div class="text-center" data-aos="fade-up" data-aos-delay="100">
+                    <div class="feature-icon feature-icon--apple">
+                        <i class="fab fa-apple"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-dark dark-mode-text mb-3">Repuestos iPhone</h3>
+                    <p class="text-gray-600 dark-mode-text opacity-80">
+                        Pantallas, baterías, cámaras y componentes originales para todos los modelos de iPhone.
+                    </p>
+                </div>
+                
+                <!-- Servicio 2 -->
+                <div class="text-center" data-aos="fade-up" data-aos-delay="200">
+                    <div class="feature-icon feature-icon--android">
+                        <i class="fab fa-android"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-dark dark-mode-text mb-3">Repuestos Android</h3>
+                    <p class="text-gray-600 dark-mode-text opacity-80">
+                        Componentes originales para Samsung, Xiaomi, Motorola, LG y todas las marcas Android.
+                    </p>
+                </div>
+                
+                <!-- Servicio 3 -->
+                <div class="text-center" data-aos="fade-up" data-aos-delay="300">
+                    <div class="feature-icon feature-icon--repair">
+                        <i class="fas fa-microchip"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-dark dark-mode-text mb-3">Reparación de Placas</h3>
+                    <p class="text-gray-600 dark-mode-text opacity-80">
+                        Micro soldadura y reparación de componentes electrónicos a nivel de placa base.
+                    </p>
+                </div>
+                
+                <!-- Servicio 4 -->
+                <div class="text-center" data-aos="fade-up" data-aos-delay="400">
+                    <div class="feature-icon feature-icon--accessories">
+                        <i class="fas fa-headphones"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-dark dark-mode-text mb-3">Accesorios</h3>
+                    <p class="text-gray-600 dark-mode-text opacity-80">
+                        Fundas, cargadores, auriculares y todo tipo de accesorios para tu celular.
+                    </p>
+                </div>
+            </div>
+            
+            <!-- Grid de servicios detallados -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Servicio 1 -->
+                <div class="service-card bg-white dark-mode-card rounded-2xl shadow-lg hover:shadow-2xl p-8 transition-all duration-500" data-aos="fade-up" data-aos-delay="100">
+                    <div class="w-16 h-16 bg-primary/10 rounded-xl flex items-center justify-center mb-6 service-card__icon">
+                        <i class="fas fa-microchip text-3xl text-primary"></i>
+                    </div>
+                    <h3 class="text-2xl font-poppins font-bold text-dark dark-mode-text mb-4">Reparación de Placas</h3>
+                    <p class="text-gray-600 dark-mode-text opacity-80 mb-6">
+                        Micro soldadura profesional para reparar problemas de placa base, conectores, ICs y componentes electrónicos.
+                    </p>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="chip">Micro soldadura</span>
+                        <span class="chip">Reparación de IC</span>
+                        <span class="chip">Cambio de conectores</span>
+                    </div>
+                </div>
+                
+                <!-- Servicio 2 -->
+                <div class="service-card bg-white dark-mode-card rounded-2xl shadow-lg hover:shadow-2xl p-8 transition-all duration-500" data-aos="fade-up" data-aos-delay="200">
+                    <div class="w-16 h-16 bg-secondary/10 rounded-xl flex items-center justify-center mb-6 service-card__icon">
+                        <i class="fas fa-tv text-3xl text-secondary"></i>
+                    </div>
+                    <h3 class="text-2xl font-poppins font-bold text-dark dark-mode-text mb-4">Pantallas</h3>
+                    <p class="text-gray-600 dark-mode-text opacity-80 mb-6">
+                        Cambio de pantallas rotas con displays originales y de alta calidad para todos los modelos de iPhone y Android.
+                    </p>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="chip">Pantallas originales</span>
+                        <span class="chip">Display OLED/AMOLED</span>
+                        <span class="chip">Tactil reparado</span>
+                    </div>
+                </div>
+                
+                <!-- Servicio 3 -->
+                <div class="service-card bg-white dark-mode-card rounded-2xl shadow-lg hover:shadow-2xl p-8 transition-all duration-500" data-aos="fade-up" data-aos-delay="300">
+                    <div class="w-16 h-16 bg-accent/10 rounded-xl flex items-center justify-center mb-6 service-card__icon">
+                        <i class="fas fa-battery-full text-3xl text-accent"></i>
+                    </div>
+                    <h3 class="text-2xl font-poppins font-bold text-dark dark-mode-text mb-4">Baterías</h3>
+                    <p class="text-gray-600 dark-mode-text opacity-80 mb-6">
+                        Cambio de baterías con componentes de alta calidad que garantizan 100% de capacidad y durabilidad.
+                    </p>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="chip">Capacidad 100%</span>
+                        <span class="chip">Baterías originales</span>
+                        <span class="chip">Alta duración</span>
+                    </div>
+                </div>
+                
+                <!-- Servicio 4 -->
+                <div class="service-card bg-white dark-mode-card rounded-2xl shadow-lg hover:shadow-2xl p-8 transition-all duration-500" data-aos="fade-up" data-aos-delay="400">
+                    <div class="w-16 h-16 bg-primary/10 rounded-xl flex items-center justify-center mb-6 service-card__icon">
+                        <i class="fas fa-camera text-3xl text-primary"></i>
+                    </div>
+                    <h3 class="text-2xl font-poppins font-bold text-dark dark-mode-text mb-4">Cámaras</h3>
+                    <p class="text-gray-600 dark-mode-text opacity-80 mb-6">
+                        Reparación y cambio de módulos de cámara delantera y trasera para recuperar la calidad fotográfica.
+                    </p>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="chip">Cámara frontal</span>
+                        <span class="chip">Cámara trasera</span>
+                        <span class="chip">Lentes originales</span>
+                    </div>
+                </div>
+                
+                <!-- Servicio 5 -->
+                <div class="service-card bg-white dark-mode-card rounded-2xl shadow-lg hover:shadow-2xl p-8 transition-all duration-500" data-aos="fade-up" data-aos-delay="500">
+                    <div class="w-16 h-16 bg-secondary/10 rounded-xl flex items-center justify-center mb-6 service-card__icon">
+                        <i class="fas fa-unlock text-3xl text-secondary"></i>
+                    </div>
+                    <h3 class="text-2xl font-poppins font-bold text-dark dark-mode-text mb-4">Desbloqueos</h3>
+                    <p class="text-gray-600 dark-mode-text opacity-80 mb-6">
+                        Desbloqueo de operadoras, liberación de dispositivos y solución de problemas de cuenta Google/Apple.
+                    </p>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="chip">Liberación</span>
+                        <span class="chip">FRP/Google</span>
+                        <span class="chip">iCloud/Apple ID</span>
+                    </div>
+                </div>
+                
+                <!-- Servicio 6 -->
+                <div class="service-card bg-white dark-mode-card rounded-2xl shadow-lg hover:shadow-2xl p-8 transition-all duration-500" data-aos="fade-up" data-aos-delay="600">
+                    <div class="w-16 h-16 bg-accent/10 rounded-xl flex items-center justify-center mb-6 service-card__icon">
+                        <i class="fas fa-mobile-alt text-3xl text-accent"></i>
+                    </div>
+                    <h3 class="text-2xl font-poppins font-bold text-dark dark-mode-text mb-4">Componentes</h3>
+                    <p class="text-gray-600 dark-mode-text opacity-80 mb-6">
+                        Cambio de tapa trasera, chasis, botones, conectores de carga y todos los componentes físicos.
+                    </p>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="chip">Tapa trasera</span>
+                        <span class="chip">Chasis</span>
+                        <span class="chip">Conectores</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- CTA Section -->
+            <div class="mt-20 text-center" data-aos="fade-up">
+                <div class="bg-gradient-to-r from-primary to-primary-dark rounded-2xl shadow-xl p-8 md:p-12 text-white">
+                    <h3 class="text-3xl md:text-4xl font-poppins font-bold mb-6">¿Tu celular necesita reparación?</h3>
+                    <p class="text-xl mb-8 max-w-2xl mx-auto">Consulta sin compromiso. Diagnóstico gratuito y presupuesto al instante.</p>
+                    <a href="https://wa.me/5491112345678?text=Hola%20MovilTechnology,%20necesito%20presupuesto%20para%20reparar%20mi%20celular" 
+                       target="_blank"
+                       class="inline-flex items-center px-8 py-4 bg-white text-primary font-bold rounded-lg shadow-lg hover:shadow-xl transform hover:-translate-y-1 transition-all duration-300">
+                        <i class="fab fa-whatsapp text-2xl mr-3"></i>
+                        <span class="text-lg">Consultar por WhatsApp</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Accesorios -->
+    <section id="accesorios" class="py-20 bg-gray-50 dark-mode-bg transition-colors duration-300">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-4xl md:text-5xl font-poppins font-bold text-dark dark-mode-text mb-4">
+                    Venta de <span class="text-primary">Accesorios</span>
+                </h2>
+                <p class="text-xl text-gray dark-mode-text opacity-80 max-w-3xl mx-auto">
+                    Los mejores accesorios para proteger y potenciar tu dispositivo móvil
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Accesorio 1 -->
+                <div class="service-card bg-white dark-mode-card rounded-2xl shadow-lg hover:shadow-2xl p-6 transition-all duration-500 relative" data-aos="fade-up" data-aos-delay="100">
+                    <div class="price-tag">Desde $4.990</div>
+                    <div class="w-full h-48 bg-gray-100 dark-mode-bg rounded-xl mb-6 flex items-center justify-center">
+                        <i class="fas fa-mobile-alt text-5xl text-gray-400"></i>
+                    </div>
+                    <h3 class="text-xl font-poppins font-bold text-dark dark-mode-text mb-3">Fundas Protectoras</h3>
+                    <p class="text-gray-600 dark-mode-text opacity-80 mb-4">
+                        Fundas de silicona, rígidas, transparentes y antigolpes para todos los modelos.
+                    </p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="chip chip-secondary">Silicona</span>
+                        <span class="chip chip-secondary">Transparente</span>
+                        <span class="chip chip-secondary">Antigolpes</span>
+                    </div>
+                </div>
+                
+                <!-- Accesorio 2 -->
+                <div class="service-card bg-white dark-mode-card rounded-2xl shadow-lg hover:shadow-2xl p-6 transition-all duration-500 relative" data-aos="fade-up" data-aos-delay="200">
+                    <div class="price-tag">Desde $3.990</div>
+                    <div class="w-full h-48 bg-gray-100 dark-mode-bg rounded-xl mb-6 flex items-center justify-center">
+                        <i class="fas fa-bolt text-5xl text-gray-400"></i>
+                    </div>
+                    <h3 class="text-xl font-poppins font-bold text-dark dark-mode-text mb-3">Cargadores</h3>
+                    <p class="text-gray-600 dark-mode-text opacity-80 mb-4">
+                        Cargadores rápidos, cables USB-C, Lightning, adaptadores y power banks.
+                    </p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="chip chip-secondary">Rápido</span>
+                        <span class="chip chip-secondary">USB-C</span>
+                        <span class="chip chip-secondary">Lightning</span>
+                    </div>
+                </div>
+                
+                <!-- Accesorio 3 -->
+                <div class="service-card bg-white dark-mode-card rounded-2xl shadow-lg hover:shadow-2xl p-6 transition-all duration-500 relative" data-aos="fade-up" data-aos-delay="300">
+                    <div class="price-tag">Desde $7.990</div>
+                    <div class="w-full h-48 bg-gray-100 dark-mode-bg rounded-xl mb-6 flex items-center justify-center">
+                        <i class="fas fa-headphones text-5xl text-gray-400"></i>
+                    </div>
+                    <h3 class="text-xl font-poppins font-bold text-dark dark-mode-text mb-3">Auriculares</h3>
+                    <p class="text-gray-600 dark-mode-text opacity-80 mb-4">
+                        Auriculares inalámbricos, con cable, Bluetooth y todos los accesorios de audio.
+                    </p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="chip chip-secondary">Bluetooth</span>
+                        <span class="chip chip-secondary">Inalámbricos</span>
+                        <span class="chip chip-secondary">Con cable</span>
+                    </div>
+                </div>
+                
+                <!-- Accesorio 4 -->
+                <div class="service-card bg-white dark-mode-card rounded-2xl shadow-lg hover:shadow-2xl p-6 transition-all duration-500 relative" data-aos="fade-up" data-aos-delay="400">
+                    <div class="price-tag">Desde $2.990</div>
+                    <div class="w-full h-48 bg-gray-100 dark-mode-bg rounded-xl mb-6 flex items-center justify-center">
+                        <i class="fas fa-shield-alt text-5xl text-gray-400"></i>
+                    </div>
+                    <h3 class="text-xl font-poppins font-bold text-dark dark-mode-text mb-3">Protectores</h3>
+                    <p class="text-gray-600 dark-mode-text opacity-80 mb-4">
+                        Vidrios templados, protectores de pantalla y láminas de privacidad para displays.
+                    </p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="chip chip-secondary">Vidrio templado</span>
+                        <span class="chip chip-secondary">Privacidad</span>
+                        <span class="chip chip-secondary">HD Clear</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- CTA Accesorios -->
+            <div class="mt-16 text-center" data-aos="fade-up">
+                <div class="bg-gradient-to-r from-secondary to-secondary-dark rounded-2xl shadow-xl p-8 text-white">
+                    <h3 class="text-2xl md:text-3xl font-poppins font-bold mb-4">¿Buscas algún accesorio específico?</h3>
+                    <p class="mb-6">Tenemos una amplia variedad de accesorios. Consulta disponibilidad y precios.</p>
+                    <a href="https://wa.me/5491112345678?text=Hola%20MovilTechnology,%20quiero%20consultar%20sobre%20accesorios%20para%20mi%20celular" 
+                       target="_blank"
+                       class="inline-flex items-center px-8 py-4 bg-white text-secondary-dark font-bold rounded-lg shadow-lg hover:shadow-xl transform hover:-translate-y-1 transition-all duration-300">
+                        <i class="fab fa-whatsapp text-2xl mr-3"></i>
+                        <span class="text-lg">Consultar Accesorios</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Contacto -->
+    <section id="contacto" class="py-20 bg-white dark-mode-bg transition-colors duration-300">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-4xl md:text-5xl font-poppins font-bold text-dark dark-mode-text mb-4">
+                    <span class="text-primary">Contacto</span> y Ubicación
+                </h2>
+                <p class="text-xl text-gray dark-mode-text opacity-80 max-w-3xl mx-auto">
+                    Contáctanos para reparaciones, presupuestos o consultas sobre accesorios
+                </p>
+            </div>
+            
+            <div class="max-w-4xl mx-auto">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <!-- WhatsApp Card -->
+                    <div class="contact-card bg-white dark-mode-card rounded-2xl shadow-lg p-8 text-center" data-aos="fade-right">
+                        <div class="w-20 h-20 bg-[#25D366] rounded-full flex items-center justify-center mx-auto mb-6">
+                            <i class="fab fa-whatsapp text-white text-3xl"></i>
+                        </div>
+                        <h3 class="text-2xl font-poppins font-bold text-dark dark-mode-text mb-4">WhatsApp Directo</h3>
+                        <p class="text-gray-600 dark-mode-text opacity-80 mb-6">
+                            Para consultas rápidas, presupuestos y reparaciones. Respuesta inmediata.
+                        </p>
+                        <a href="https://wa.me/5491112345678?text=Hola%20MovilTechnology,%20necesito%20información%20sobre%3A" 
+                           target="_blank"
+                           class="inline-flex items-center justify-center w-full px-6 py-3 bg-[#25D366] hover:bg-[#128C7E] text-white font-semibold rounded-lg shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1">
+                            <i class="fab fa-whatsapp text-xl mr-3"></i>
+                            <span>Abrir WhatsApp</span>
+                        </a>
+                        <div class="mt-4 text-sm text-gray-500 dark-mode-text opacity-70">
+                            <i class="fas fa-clock mr-2"></i> Respuesta en minutos
+                        </div>
+                    </div>
+                    
+                    <!-- Email Card -->
+                    <div class="contact-card bg-white dark-mode-card rounded-2xl shadow-lg p-8 text-center" data-aos="fade-left">
+                        <div class="w-20 h-20 bg-primary rounded-full flex items-center justify-center mx-auto mb-6">
+                            <i class="fas fa-envelope text-white text-3xl"></i>
+                        </div>
+                        <h3 class="text-2xl font-poppins font-bold text-dark dark-mode-text mb-4">Email</h3>
+                        <p class="text-gray-600 dark-mode-text opacity-80 mb-6">
+                            Para consultas detalladas, cotizaciones formales o información corporativa.
+                        </p>
+                        <div class="tooltip">
+                            <div id="emailContainer" class="email-copy px-6 py-3 bg-gray-100 dark-mode-bg rounded-lg flex items-center justify-between mb-4">
+                                <span id="emailText" class="font-mono text-gray-800 dark-mode-text">servicio@moviltechnology.com</span>
+                                <button id="copyEmailBtn" class="text-primary hover:text-primary-dark">
+                                    <i class="far fa-copy"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <a href="mailto:servicio@moviltechnology.com?subject=Consulta%20Servicio%20Técnico&body=Hola,%20necesito%20información%20sobre%3A"
+                           class="inline-flex items-center justify-center w-full px-6 py-3 bg-primary hover:bg-primary-dark text-white font-semibold rounded-lg shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1">
+                            <i class="fas fa-paper-plane mr-3"></i>
+                            <span>Enviar Email</span>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Info adicional -->
+                <div class="mt-12 grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="bg-gray-50 dark-mode-card rounded-xl p-6 text-center" data-aos="fade-up">
+                        <i class="fas fa-clock text-2xl text-primary mb-4"></i>
+                        <h4 class="font-semibold text-dark dark-mode-text mb-2">Horarios</h4>
+                        <p class="text-gray-600 dark-mode-text opacity-80">Lunes a Viernes: 9:00 - 18:00</p>
+                        <p class="text-gray-600 dark-mode-text opacity-80">Sábados: 10:00 - 14:00</p>
+                    </div>
+                    
+                    <div class="bg-gray-50 dark-mode-card rounded-xl p-6 text-center" data-aos="fade-up" data-aos-delay="100">
+                        <i class="fas fa-shield-alt text-2xl text-secondary mb-4"></i>
+                        <h4 class="font-semibold text-dark dark-mode-text mb-2">Garantía</h4>
+                        <p class="text-gray-600 dark-mode-text opacity-80">90 días en reparaciones</p>
+                        <p class="text-gray-600 dark-mode-text opacity-80">30 días en accesorios</p>
+                    </div>
+                    
+                    <div class="bg-gray-50 dark-mode-card rounded-xl p-6 text-center" data-aos="fade-up" data-aos-delay="200">
+                        <i class="fas fa-tools text-2xl text-accent mb-4"></i>
+                        <h4 class="font-semibold text-dark dark-mode-text mb-2">Diagnóstico</h4>
+                        <p class="text-gray-600 dark-mode-text opacity-80">Gratuito y sin compromiso</p>
+                        <p class="text-gray-600 dark-mode-text opacity-80">Presupuesto al instante</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <!-- Logo y descripción -->
+                <div class="mb-8 md:mb-0">
+                    <a href="#inicio" class="flex items-center space-x-2 mb-4">
+                        <div class="w-10 h-10 bg-primary rounded-lg flex items-center justify-center">
+                            <img src="assets/img/movil.png" alt="moviltechnologyy" style="width: 80px;height:auto">
+                        </div>
+                        <span class="text-2xl font-poppins font-bold text-white">Movil<span class="text-primary">Technology</span></span>
+                    </a>
+                    <p class="text-gray-400 max-w-md">Servicio técnico especializado en celulares y venta de accesorios. Reparación de placas, micro soldadura y componentes originales.</p>
+                </div>
+                
+                <!-- Enlaces rápidos -->
+                <div class="mb-8 md:mb-0">
+                    <h4 class="text-xl font-semibold mb-4">Servicios</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#servicios" class="text-gray-400 hover:text-white transition-colors duration-300">Reparación de placas</a></li>
+                        <li><a href="#servicios" class="text-gray-400 hover:text-white transition-colors duration-300">Cambio de pantallas</a></li>
+                        <li><a href="#servicios" class="text-gray-400 hover:text-white transition-colors duration-300">Baterías 100%</a></li>
+                        <li><a href="#accesorios" class="text-gray-400 hover:text-white transition-colors duration-300">Venta de accesorios</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Contacto footer -->
+                <div>
+                    <h4 class="text-xl font-semibold mb-4">Contacto Rápido</h4>
+                    <div class="space-y-3">
+                        <a href="https://wa.me/5491112345678" target="_blank" 
+                           class="flex items-center text-gray-400 hover:text-white transition-colors duration-300">
+                            <i class="fab fa-whatsapp mr-3 text-green-500"></i>
+                            <span>WhatsApp: +54 9 11 1234-5678</span>
+                        </a>
+                        <a href="mailto:servicio@moviltechnology.com" 
+                           class="flex items-center text-gray-400 hover:text-white transition-colors duration-300">
+                            <i class="fas fa-envelope mr-3 text-blue-400"></i>
+                            <span>servicio@moviltechnology.com</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Línea divisoria y copyright -->
+            <div class="border-t border-gray-800 mt-12 pt-8 text-center text-gray-500">
+                <p>&copy; 2023 MovilTechnology. Servicio técnico especializado en celulares.</p>
+                <p class="mt-2 text-sm">Reparación de placas • Micro soldadura • Pantallas • Baterías • Accesorios</p>
+                <p class="mt-2 text-sm">Desarrollado por <a href="https://www.ingeniumbright.com" alt="www.ingeniumbright.com">IngeniumBright</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <!-- AOS (Animate On Scroll) -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    
+    <!-- Script personalizado CORREGIDO -->
+    <script>
+        // Inicializar AOS
+        AOS.init({
+            duration: 800,
+            once: true,
+            offset: 100
+        });
+        
+        // ========== MODO OSCURO/CLARO FUNCIONAL ==========
+        document.addEventListener('DOMContentLoaded', function() {
+            const darkModeToggle = document.getElementById('darkModeToggle');
+            const darkModeIcon = document.getElementById('darkModeIcon');
+            const body = document.body;
+            
+            // Verificar preferencia guardada o del sistema
+            const savedTheme = localStorage.getItem('theme');
+            const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            
+            // Aplicar tema al cargar
+            if (savedTheme === 'dark' || (!savedTheme && systemPrefersDark)) {
+                enableDarkMode();
+            } else {
+                enableLightMode();
+            }
+            
+            // Alternar modo oscuro/claro
+            darkModeToggle.addEventListener('click', () => {
+                if (body.classList.contains('dark-mode')) {
+                    enableLightMode();
+                } else {
+                    enableDarkMode();
+                }
+            });
+            
+            // Función para habilitar modo oscuro
+            function enableDarkMode() {
+                body.classList.add('dark-mode');
+                darkModeIcon.classList.remove('fa-moon');
+                darkModeIcon.classList.add('fa-sun');
+                localStorage.setItem('theme', 'dark');
+                
+                // Aplicar clases a elementos específicos
+                document.querySelectorAll('.dark-mode-text').forEach(el => {
+                    el.classList.add('text-gray-200');
+                });
+                
+                document.querySelectorAll('.dark-mode-bg').forEach(el => {
+                    el.classList.add('bg-gray-900');
+                });
+                
+                document.querySelectorAll('.dark-mode-card').forEach(el => {
+                    el.classList.add('bg-gray-800');
+                });
+                
+                document.querySelectorAll('.dark-mode-border').forEach(el => {
+                    el.classList.add('border-gray-700');
+                });
+                
+                document.querySelectorAll('.dark-mode-hover').forEach(el => {
+                    el.classList.add('hover:bg-gray-700');
+                });
+            }
+            
+            // Función para habilitar modo claro
+            function enableLightMode() {
+                body.classList.remove('dark-mode');
+                darkModeIcon.classList.remove('fa-sun');
+                darkModeIcon.classList.add('fa-moon');
+                localStorage.setItem('theme', 'light');
+                
+                // Remover clases de modo oscuro
+                document.querySelectorAll('.dark-mode-text').forEach(el => {
+                    el.classList.remove('text-gray-200');
+                });
+                
+                document.querySelectorAll('.dark-mode-bg').forEach(el => {
+                    el.classList.remove('bg-gray-900');
+                });
+                
+                document.querySelectorAll('.dark-mode-card').forEach(el => {
+                    el.classList.remove('bg-gray-800');
+                });
+                
+                document.querySelectorAll('.dark-mode-border').forEach(el => {
+                    el.classList.remove('border-gray-700');
+                });
+                
+                document.querySelectorAll('.dark-mode-hover').forEach(el => {
+                    el.classList.remove('hover:bg-gray-700');
+                });
+            }
+            
+            // ========== MENÚ MÓVIL ==========
+            const mobileMenuButton = document.getElementById('mobileMenuButton');
+            const mobileMenu = document.getElementById('mobileMenu');
+            
+            if (mobileMenuButton && mobileMenu) {
+                mobileMenuButton.addEventListener('click', () => {
+                    mobileMenu.classList.toggle('hidden');
+                    mobileMenu.classList.toggle('animate__fadeIn');
+                    
+                    const icon = mobileMenuButton.querySelector('i');
+                    if (mobileMenu.classList.contains('hidden')) {
+                        icon.classList.remove('fa-times');
+                        icon.classList.add('fa-bars');
+                    } else {
+                        icon.classList.remove('fa-bars');
+                        icon.classList.add('fa-times');
+                    }
+                });
+            }
+            
+            // ========== COPIAR EMAIL ==========
+            const copyEmailBtn = document.getElementById('copyEmailBtn');
+            const emailText = document.getElementById('emailText');
+            
+            if (copyEmailBtn && emailText) {
+                copyEmailBtn.addEventListener('click', () => {
+                    const email = emailText.textContent;
+                    
+                    // Copiar al portapapeles
+                    navigator.clipboard.writeText(email).then(() => {
+                        // Mostrar confirmación
+                        const originalIcon = copyEmailBtn.innerHTML;
+                        copyEmailBtn.innerHTML = '<i class="fas fa-check"></i>';
+                        copyEmailBtn.classList.add('text-green-500');
+                        
+                        // Restaurar después de 2 segundos
+                        setTimeout(() => {
+                            copyEmailBtn.innerHTML = originalIcon;
+                            copyEmailBtn.classList.remove('text-green-500');
+                        }, 2000);
+                    }).catch(err => {
+                        console.error('Error al copiar: ', err);
+                    });
+                });
+            }
+            
+            // ========== NAVEGACIÓN SUAVE ==========
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    if (this.getAttribute('href').startsWith('#') && this.getAttribute('href') !== '#') {
+                        e.preventDefault();
+                        
+                        const targetId = this.getAttribute('href');
+                        const targetElement = document.querySelector(targetId);
+                        
+                        if (targetElement) {
+                            // Cerrar menú móvil si está abierto
+                            if (mobileMenu && !mobileMenu.classList.contains('hidden')) {
+                                mobileMenu.classList.add('hidden');
+                                mobileMenuButton.querySelector('i').classList.remove('fa-times');
+                                mobileMenuButton.querySelector('i').classList.add('fa-bars');
+                            }
+                            
+                            // Scroll suave
+                            window.scrollTo({
+                                top: targetElement.offsetTop - 80,
+                                behavior: 'smooth'
+                            });
+                        }
+                    }
+                });
+            });
+            
+            // ========== CAMBIAR CLASE ACTIVA EN NAVEGACIÓN SEGÚN SCROLL ==========
+            const sections = document.querySelectorAll('section[id]');
+            const navLinks = document.querySelectorAll('.nav-link');
+            
+            window.addEventListener('scroll', () => {
+                let current = '';
+                
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    const sectionHeight = section.clientHeight;
+                    if (scrollY >= (sectionTop - 200)) {
+                        current = section.getAttribute('id');
+                    }
+                });
+                
+                navLinks.forEach(link => {
+                    link.classList.remove('nav-link--active');
+                    if (link.getAttribute('href') === `#${current}`) {
+                        link.classList.add('nav-link--active');
+                    }
+                });
+            });
+            
+            // ========== CONTADORES ANIMADOS (si existen) ==========
+            const counters = document.querySelectorAll('.stats-counter');
+            if (counters.length > 0) {
+                const animateCounters = () => {
+                    counters.forEach(counter => {
+                        const target = +counter.getAttribute('data-count');
+                        const count = +counter.innerText;
+                        const increment = target / 100;
+                        
+                        if (count < target) {
+                            counter.innerText = Math.ceil(count + increment);
+                            setTimeout(animateCounters, 20);
+                        } else {
+                            counter.innerText = target;
+                        }
+                    });
+                };
+                
+                // Iniciar contadores cuando la sección es visible
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            animateCounters();
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.5 });
+                
+                const heroSection = document.querySelector('.hero');
+                if (heroSection) {
+                    observer.observe(heroSection);
+                }
+            }
+        });
+    </script>
+</body>
+</html>
